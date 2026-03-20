@@ -9,6 +9,7 @@ patterns (P100 VRAM, Kaggle Secrets, phantom datasets) are prioritized.
 Usage:
     python triage.py --error-log <file> [--known-fixes known_fixes.yaml] [--json-output]
 """
+from __future__ import annotations
 
 import argparse
 import json
@@ -334,6 +335,11 @@ def main():
     if not log_text.strip():
         print("Error: No log content to triage", file=sys.stderr)
         sys.exit(2)
+
+    if args.known_fixes:
+        custom = load_custom_fixes(args.known_fixes)
+        if custom:
+            ERROR_PATTERNS.extend(custom)
 
     matches = classify_error(log_text)
 

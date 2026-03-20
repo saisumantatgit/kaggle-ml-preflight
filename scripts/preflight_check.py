@@ -10,6 +10,7 @@ Usage:
 
 Platform is always Kaggle. No --platform flag needed.
 """
+from __future__ import annotations
 
 import argparse
 import ast
@@ -427,6 +428,11 @@ def run_preflight(path: str, platform: str = "kaggle", strict: bool = False) -> 
             return {
                 "file": path,
                 "valid": False,
+                "passed": False,
+                "blockers": 1,
+                "warnings": 0,
+                "infos": 0,
+                "platform": "kaggle",
                 "error": "Not a valid .ipynb file (invalid JSON)",
                 "findings": [],
             }
@@ -436,6 +442,11 @@ def run_preflight(path: str, platform: str = "kaggle", strict: bool = False) -> 
         return {
             "file": path,
             "valid": False,
+            "passed": False,
+            "blockers": 1,
+            "warnings": 0,
+            "infos": 0,
+            "platform": "kaggle",
             "error": "Unsupported file type (expected .ipynb or .py)",
             "findings": [],
         }
@@ -523,7 +534,7 @@ def main():
     parser.add_argument(
         "--platform",
         default="kaggle",
-        help="Target platform (default: kaggle — this is a Kaggle-native tool)",
+        help="Target platform (default: kaggle). Ignored in kaggle-native variant.",
     )
     parser.add_argument(
         "--strict",

@@ -11,6 +11,7 @@ Usage:
 
 No --platform flag needed — Kaggle is the default and only target.
 """
+from __future__ import annotations
 
 import argparse
 import json
@@ -31,7 +32,7 @@ KAGGLE_SNAPSHOT = {
     "cuda_version": "12.5",
     "working_directory": "/kaggle/working/",
     "input_directory": "/kaggle/input/",
-    "pre_installed": [
+    "pre_installed_packages": [
         "torch", "torchvision", "torchaudio", "transformers", "tokenizers",
         "numpy", "pandas", "scikit-learn", "scipy", "matplotlib", "seaborn",
         "plotly", "pillow", "opencv-python", "nltk", "spacy",
@@ -248,7 +249,7 @@ def main():
     parser.add_argument(
         "--platform",
         default="kaggle",
-        help="Target platform (default: kaggle — this is a Kaggle-native tool)",
+        help="Target platform (default: kaggle). Ignored in kaggle-native variant.",
     )
     parser.add_argument(
         "--snapshot-file",
