@@ -1,0 +1,63 @@
+# kaggle-ml-preflight Configuration
+# Place in your project root or specify via --config flag.
+# Pre-configured for Kaggle. All values shown are defaults.
+
+# Target platform (always Kaggle for this tool)
+platform: kaggle
+
+# Kaggle credentials
+credentials:
+  kaggle_json: ~/.kaggle/kaggle.json
+  hf_token_env: HF_TOKEN  # Set via Kaggle Secrets, not env var
+
+# Kaggle GPU requirements
+gpu:
+  target: T4                    # Expected GPU (but may get P100)
+  min_cuda_capability: 6.0      # P100 minimum (handle gracefully)
+  min_vram_gb: 15               # P100/T4 both have ~16GB
+  allow_degradation: true       # Graceful degradation for P100
+
+# Notebook construction defaults (Kaggle-specific)
+build:
+  deterministic: true           # Enforce temperature=0, do_sample=False
+  sovereign_script: true        # Enforce %%writefile pattern
+  cell_separation: true         # Enforce install/import separation
+  flush_logging: true           # Enforce flush=True (critical on Kaggle)
+  seed_value: 42                # Default seed for reproducibility
+  dtype: float16                # float16 for both P100 and T4 (no BF16 on Kaggle)
+
+# Preflight strictness
+check:
+  strict: false                 # Treat warnings as blockers
+  skip_checks: []               # List of check codes to skip
+  extra_json_artifacts: []      # Additional JSON files to validate
+  custom_import_allowlist: []   # Imports that don't need pip install
+  validate_kernel_metadata: true # Validate kernel-metadata.json
+
+# Kaggle monitoring
+monitor:
+  poll_interval: 60             # Seconds between kaggle kernels status polls
+  timeout: 43200                # 12 hours = Kaggle maximum
+  jit_silence_window: 300       # Expected silence for JIT compilation
+  heartbeat_interval: 10        # Expected heartbeat every N items
+  on_complete: both             # fetch | notify | both
+  output_dir: ./results         # Where to save fetched outputs
+  track_quota: true             # Track 30hr/week GPU quota consumption
+
+# Triage
+triage:
+  custom_fixes: null            # Path to additional known-fixes YAML
+  auto_triage_on_error: true    # Automatically run triage when monitor detects ERROR
+
+# Kaggle limits (for reference, not configurable)
+kaggle_limits:
+  gpu_quota_hours_weekly: 30
+  session_timeout_hours: 12
+  output_disk_gb: 20
+  gpu_options:
+    - name: "Tesla P100"
+      vram_gb: 16
+      cuda_capability: 6.0
+    - name: "Tesla T4 x2"
+      vram_gb_per_device: 16
+      cuda_capability: 7.5

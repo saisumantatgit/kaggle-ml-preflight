@@ -1,0 +1,16 @@
+{
+  "hooks": [
+    {
+      "event": "session_start",
+      "action": "announce",
+      "message": "✈️ kaggle-ml-preflight loaded. /build, /check, /launch, /monitor, /blackbox, /handbook"
+    },
+    {
+      "event": "before_command",
+      "pattern": "kaggle kernels push|!kaggle.*push",
+      "action": "invoke_skill",
+      "skill": "check",
+      "message": "Kaggle preflight check triggered before push..."
+    }
+  ]
+}

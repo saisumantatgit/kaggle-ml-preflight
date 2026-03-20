@@ -1,0 +1,32 @@
+{
+  "name": "kaggle-ml-preflight",
+  "version": "1.0.0",
+  "description": "Stop burning your 30hr Kaggle GPU quota on preventable failures.",
+  "author": "Sai Sumanth Battepati",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saisumantatgit/kaggle-ml-preflight"
+  },
+  "keywords": [
+    "kaggle",
+    "kaggle-kernels",
+    "kaggle-gpu",
+    "preflight",
+    "notebook-validation"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    ".claude-plugin/",
+    ".claude/",
+    "scripts/",
+    "references/",
+    "case_studies/",
+    "platforms/",
+    "templates/",
+    "prompts/",
+    "adapters/"
+  ]
+}

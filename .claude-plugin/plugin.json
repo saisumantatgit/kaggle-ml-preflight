@@ -1,0 +1,57 @@
+{
+  "name": "kaggle-ml-preflight",
+  "version": "1.0.0",
+  "description": "Preflight checks, monitoring, and triage for Kaggle kernel deployments. Stop burning your 30hr GPU quota.",
+  "tagline": "Stop burning your 30hr Kaggle GPU quota on preventable failures.",
+  "author": "Sai Sumanth Battepati",
+  "license": "MIT",
+  "repository": "https://github.com/saisumantatgit/kaggle-ml-preflight",
+  "platform": "kaggle",
+  "skills": [
+    {
+      "name": "build",
+      "path": ".claude/skills/build/SKILL.md",
+      "trigger": "Constructing or authoring an ML notebook for Kaggle execution"
+    },
+    {
+      "name": "check",
+      "path": ".claude/skills/check/SKILL.md",
+      "trigger": "Before pushing a notebook to Kaggle via kaggle kernels push"
+    },
+    {
+      "name": "launch",
+      "path": ".claude/skills/launch/SKILL.md",
+      "trigger": "Pushing a notebook to Kaggle"
+    },
+    {
+      "name": "monitor",
+      "path": ".claude/skills/monitor/SKILL.md",
+      "trigger": "After kaggle kernels push, while kernel is running"
+    },
+    {
+      "name": "blackbox",
+      "path": ".claude/skills/blackbox/SKILL.md",
+      "trigger": "After a Kaggle kernel failure, for triage and postmortem"
+    },
+    {
+      "name": "handbook",
+      "path": ".claude/skills/handbook/SKILL.md",
+      "trigger": "On-demand reference for Kaggle-specific rules, case studies, and glossary"
+    }
+  ],
+  "commands": [
+    "/build",
+    "/check",
+    "/launch",
+    "/monitor",
+    "/blackbox",
+    "/handbook"
+  ],
+  "scripts": [
+    "scripts/preflight_check.py",
+    "scripts/env_parity.py",
+    "scripts/poll_monitor.py",
+    "scripts/triage.py"
+  ],
+  "platforms": ["kaggle"]
+}
